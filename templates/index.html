@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fraud Detection System</title>
+
+<script>
+
+function clearAfterFiveSeconds(){
+
+setTimeout(function(){
+
+// hide result
+var result = document.getElementById("result");
+if(result){
+result.innerHTML="";
+}
+
+// clear input fields
+document.getElementById("amount").value="";
+document.getElementById("location").value="";
+document.getElementById("device").value="";
+document.getElementById("time").value="";
+
+},5000);
+
+}
+
+</script>
+
+</head>
+
+<body onload="clearAfterFiveSeconds()">
+
+<h2>Fraud Detection System</h2>
+
+<form action="/predict" method="post">
+
+Amount:
+<input type="text" id="amount" name="amount"><br><br>
+
+Location:
+<input type="text" id="location" name="location"><br><br>
+
+Device:
+<input type="text" id="device" name="device"><br><br>
+
+Time:
+<input type="text" id="time" name="time"><br><br>
+
+<button type="submit">Check Transaction</button>
+
+</form>
+
+<br>
+
+<h3 id="result">{{ prediction_text }}</h3>
+
+</body>
+</html>
